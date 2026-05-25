@@ -5,7 +5,6 @@
 
 _SL_RAW="https://raw.githubusercontent.com/Serdnaley/claude-statusline/main/statusline.sh"
 _SL_SIG_RAW="https://raw.githubusercontent.com/Serdnaley/claude-statusline/main/statusline.sh.sig"
-_SL_STAMP="${TMPDIR:-/tmp}/.claude-statusline-update"
 _SL_TTL=86400
 _SL_SIG_NS="claude-statusline"
 _SL_SIG_ID="claude-statusline-publisher"
@@ -19,6 +18,12 @@ _sl_self_update() {
   [ -f "$_self" ] || return
   [ -n "$_SL_PUBKEY" ] || return  # no key embedded → never self-update
   command -v ssh-keygen >/dev/null 2>&1 || return
+
+  # Per-install throttle stamp: hash of the script path. Multiple installs
+  # (e.g. ~/.claude/statusline.sh, ~/.claude-work/statusline.sh) each track
+  # their own update window so one install's refresh doesn't skip the others.
+  _SL_STAMP_KEY=$(printf '%s' "$_self" | shasum 2>/dev/null | cut -c1-12)
+  _SL_STAMP="${TMPDIR:-/tmp}/.claude-statusline-update-${_SL_STAMP_KEY:-shared}"
 
   # Read the throttle stamp. Skip symlinks (defends against another user on a
   # shared /tmp pre-creating $_SL_STAMP as a symlink to e.g. ~/.bashrc) and
