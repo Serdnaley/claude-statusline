@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# JetBrains / WebStorm
+.idea/
+
+# Editors
+.vscode/
+*.swp
+*.swo
+
+# Python (used by previews/render.py)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Shell / patch backups
+*.bak
+*.orig
+*.rej
+
+# Local scratch
+*.tmp
+*.log
+
+# Private signing key — MUST never be committed.
+# The active key is stored in 1Password and never touches disk during normal
+# operation. This rule is a safety net in case anyone restores it locally.
+# Anchored to repo root so /signing-key doesn't match signing-key.pub.
+/signing-key
+
