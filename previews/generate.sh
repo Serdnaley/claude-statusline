@@ -65,7 +65,7 @@ EOF
 
 # === Hero (README) — full default state with rate limits ===
 render_one 1-opus-1m "{
-  \"model\": {\"display_name\": \"Opus 4.7 (1M context)\"},
+  \"model\": {\"display_name\": \"Opus 5.5 (1M context)\"},
   \"cwd\": \"$MOCK_CWD\",
   \"cost\": {\"total_cost_usd\": 1.24, \"total_duration_ms\": 862000},
   \"context_window\": {\"used_percentage\": 32.5},
@@ -77,30 +77,30 @@ render_one 1-opus-1m "{
 }"
 
 # === Model name (default vs non-default) ===
-render_one model-opus-1m    "$(build_json 'Opus 4.7 (1M context)'    32)"
-render_one model-sonnet     "$(build_json 'Sonnet 4.6'               32)"
+render_one model-opus-1m    "$(build_json 'Opus 5.5 (1M context)'    32)"
+render_one model-sonnet     "$(build_json 'Sonnet 5'                 32)"
 render_one model-haiku      "$(build_json 'Haiku 4.5'                32)"
-render_one model-opus-200k  "$(build_json 'Opus 4.7 (200k context)'  32)"
+render_one model-opus-older "$(build_json 'Opus 4.7 (1M context)'    32)"
 
 # === Effort indicator ===
 for level in low medium high xhigh auto; do
-  render_one "effort-$level" "$(build_json 'Opus 4.7 (1M context)' 32 "$level")"
+  render_one "effort-$level" "$(build_json 'Opus 5.5 (1M context)' 32 "$level")"
 done
-render_one effort-none "$(build_json 'Opus 4.7 (1M context)' 32)"
+render_one effort-none "$(build_json 'Opus 5.5 (1M context)' 32)"
 
 # === Context window bar (color thresholds + fill) ===
 for pct in 0 30 65 70 89 90 95 100; do
-  render_one "bar-$pct" "$(build_json 'Opus 4.7 (1M context)' "$pct")"
+  render_one "bar-$pct" "$(build_json 'Opus 5.5 (1M context)' "$pct")"
 done
 
 # === Directory + branch (git vs non-git cwd) ===
-render_one branch-with    "$(build_json 'Opus 4.7 (1M context)' 32 '' "$MOCK_CWD")"
-render_one branch-without "$(build_json 'Opus 4.7 (1M context)' 32 '' "$NOGIT_CWD")"
+render_one branch-with    "$(build_json 'Opus 5.5 (1M context)' 32 '' "$MOCK_CWD")"
+render_one branch-without "$(build_json 'Opus 5.5 (1M context)' 32 '' "$NOGIT_CWD")"
 
 # === Second line (account + rate limits) ===
 # Full — account + 5h + 7d
 render_one second-full "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},
@@ -111,7 +111,7 @@ render_one second-full "{
 }"
 # Account + 5h only
 render_one second-session "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},
@@ -121,7 +121,7 @@ render_one second-session "{
 }"
 # Account + 7d only
 render_one second-week "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},
@@ -130,10 +130,10 @@ render_one second-week "{
   }
 }"
 # Account only (no rate limits)
-render_one second-account-only "$(build_json 'Opus 4.7 (1M context)' 32)"
+render_one second-account-only "$(build_json 'Opus 5.5 (1M context)' 32)"
 # Rate limits without account (HOME points at empty dir)
 render_one second-no-account "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},
@@ -143,12 +143,12 @@ render_one second-no-account "{
   }
 }" "HOME=$NO_ACCOUNT_HOME"
 # Nothing — no account, no rate limits → single line only
-render_one single-line "$(build_json 'Opus 4.7 (1M context)' 32)" "HOME=$NO_ACCOUNT_HOME"
+render_one single-line "$(build_json 'Opus 5.5 (1M context)' 32)" "HOME=$NO_ACCOUNT_HOME"
 
 # === Rate-limit thresholds (S/W: cyan < 60%, yellow 60–89%, red ≥ 90%) ===
 # Both in yellow band
 render_one limits-warn "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},
@@ -159,7 +159,7 @@ render_one limits-warn "{
 }"
 # Both in red band
 render_one limits-critical "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},
@@ -170,7 +170,7 @@ render_one limits-critical "{
 }"
 # Mixed — S critical (red), W still cool (cyan)
 render_one limits-mixed "{
-  \"model\":{\"display_name\":\"Opus 4.7 (1M context)\"},
+  \"model\":{\"display_name\":\"Opus 5.5 (1M context)\"},
   \"cwd\":\"$MOCK_CWD\",
   \"cost\":{\"total_cost_usd\":1.24,\"total_duration_ms\":862000},
   \"context_window\":{\"used_percentage\":32},

@@ -2,10 +2,10 @@
 
 A self-updating status line for [Claude Code](https://claude.com/claude-code).
 
-![Opus 1M default state](previews/1-opus-1m.png)
+![Opus 5.5 default state](previews/1-opus-1m.png)
 
 - **Model + effort indicator** — model name turns **bold red** unless you're on **Opus
-  with 1M context**, so you always notice when you've slipped to a smaller model.
+  5.5**, so you always notice when you've slipped to a smaller model.
 - **Working directory + git branch.**
 - **Context window** as a 10-segment progress bar (green → yellow → red).
 - **Session cost + duration.**
@@ -26,7 +26,7 @@ and the install script edits `~/.claude/settings.json` on your machine.
   (see below), but a fork lets you audit it once and pin it to *your* repo.
 - Self-updates land on your machine automatically. A fork lets you control what
   "latest" means.
-- The Opus-1M highlight, the threshold values, the JSON fields the script reads — all
+- The Opus 5.5 highlight, the threshold values, the JSON fields the script reads — all
   reflect my workflow, not yours.
 
 To fork safely, after cloning:
@@ -122,11 +122,11 @@ rm -f /tmp/.claude-statusline-update
 
 ## Customize
 
-The Opus-1M highlight rule is hardcoded — if you want a different default model, fork
+The Opus 5.5 highlight rule is hardcoded — if you want a different default model, fork
 and edit this block in `statusline.sh`:
 
 ```sh
-if echo "$_MODEL_LOWER" | grep -qi "opus" && echo "$_MODEL_LOWER" | grep -qi "1m"; then
+if echo "$_MODEL_LOWER" | grep -qi "opus 5\.5"; then
   MODEL_COLOR="$DIM"
 else
   MODEL_COLOR="$BOLD_RED"

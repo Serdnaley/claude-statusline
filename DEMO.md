@@ -16,11 +16,11 @@ states.
 
 ## Model name
 
-Bold red unless the model is **Opus + 1M context** — anything else (smaller Opus,
-Sonnet, Haiku) is flagged. The check is case-insensitive: the model display name must
-contain both `opus` and `1m`.
+Bold red unless the model is **Opus 5.5** — anything else (older Opus, Sonnet,
+Haiku) is flagged. The check is case-insensitive: the model display name must
+contain `opus 5.5`.
 
-**Default — Opus with 1M context (dim):**
+**Default — Opus 5.5 (dim):**
 ![model-opus-1m](previews/model-opus-1m.png)
 
 **Sonnet — non-default, bold red:**
@@ -29,8 +29,8 @@ contain both `opus` and `1m`.
 **Haiku — non-default, bold red:**
 ![model-haiku](previews/model-haiku.png)
 
-**Opus without 1M context — still flagged:**
-![model-opus-200k](previews/model-opus-200k.png)
+**Older Opus — still flagged:**
+![model-opus-older](previews/model-opus-older.png)
 
 ---
 

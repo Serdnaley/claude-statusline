@@ -111,9 +111,9 @@ DIM_RED='\033[2;31m'
 BOLD_RED='\033[1;31m'
 RESET='\033[0m'
 
-# Show red unless model is Opus with 1M context
+# Show red unless model is Opus 5.5
 _MODEL_LOWER=$(echo "$MODEL" | tr '[:upper:]' '[:lower:]')
-if echo "$_MODEL_LOWER" | grep -qi "opus" && echo "$_MODEL_LOWER" | grep -qi "1m"; then
+if echo "$_MODEL_LOWER" | grep -qi "opus 5\.5"; then
   MODEL_COLOR="$DIM"
 else
   MODEL_COLOR="$BOLD_RED"
